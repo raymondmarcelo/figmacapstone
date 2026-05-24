@@ -309,11 +309,19 @@ export function Layout({ user, onLogout }: LayoutProps) {
                     </Link>
                     <Link
                       to="/activity-logs"
-                      className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 text-gray-700"
+                      className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 text-gray-700 border-b border-gray-100"
                       onClick={() => setShowOperationsDropdown(false)}
                     >
                       <History className="w-4 h-4 text-[#8B0000]" />
                       Activity History
+                    </Link>
+                    <Link
+                      to="/role-management"
+                      className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 text-gray-700"
+                      onClick={() => setShowOperationsDropdown(false)}
+                    >
+                      <Shield className="w-4 h-4 text-[#8B0000]" />
+                      Role Management
                     </Link>
                   </div>
                 )}

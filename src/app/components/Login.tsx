@@ -21,33 +21,32 @@ export function Login({ onLoginSuccess, onSwitchToSignup, onBackToLanding }: Log
 
     // Mock authentication delay
     setTimeout(() => {
-      // Determine role based on email
+      // Determine role based on email using user_role_mappings
+      const savedRoles = localStorage.getItem('user_role_mappings');
+      const roleMappings = savedRoles ? JSON.parse(savedRoles) : [
+        { email: 'admin@gmail.com', role: 'admin' },
+        { email: 'student@gmail.com', role: 'student' },
+        { email: 'f2f@gmail.com', role: 'student' },
+        { email: 'staff@gmail.com', role: 'staff' },
+        { email: 'parent@gmail.com', role: 'parent' }
+      ];
+
+      const mapping = roleMappings.find((m: any) => m.email === email);
+      
       let role = '';
       let name = '';
       let id = '';
 
-      if (email === 'admin@gmail.com') {
-        role = 'admin';
-        name = 'Admin User';
-        id = 'admin-001';
-      } else if (email === 'student@gmail.com') {
-        role = 'student';
-        name = 'Student User';
-        id = 'student-001';
-      } else if (email === 'f2f@gmail.com') {
-        role = 'student';
-        name = 'F2F Student';
-        id = 'student-f2f';
-      } else if (email === 'staff@gmail.com') {
-        role = 'staff';
-        name = 'Staff User';
-        id = 'staff-001';
-      } else if (email === 'parent@gmail.com') {
-        role = 'parent';
-        name = 'Parent User';
-        id = 'parent-001';
+      if (mapping) {
+        role = mapping.role;
+        name = `${role.charAt(0).toUpperCase() + role.slice(1)} User`;
+        id = `${role}-${Math.random().toString(36).substr(2, 9)}`;
+        
+        // Special names for default accounts
+        if (email === 'admin@gmail.com') name = 'Admin User';
+        if (email === 'f2f@gmail.com') name = 'F2F Student';
       } else {
-        setError('Invalid email. Please use admin@gmail.com, student@gmail.com, f2f@gmail.com, staff@gmail.com, or parent@gmail.com');
+        setError('Invalid email or role not assigned. Please contact an administrator.');
         setLoading(false);
         return;
       }

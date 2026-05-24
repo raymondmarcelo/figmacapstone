@@ -18,6 +18,7 @@ import { ServiceRequestDetails } from './pages/ServiceRequestDetails';
 import { UserSettings } from './pages/UserSettings';
 import { AdminPanel } from './pages/AdminPanel';
 import { ActivityLogs } from './pages/ActivityLogs';
+import { RoleManagement } from './pages/RoleManagement';
 
 export default function App() {
   const [user, setUser] = useState<{ email: string; role: string; name: string; id: string; accessToken: string } | null>(null);
@@ -137,6 +138,7 @@ export default function App() {
               <Route path="reports" element={<Reports accessToken={user.accessToken} />} />
               <Route path="activity-logs" element={<ActivityLogs userRole={user.role} />} />
               <Route path="admin" element={<AdminPanel accessToken={user.accessToken} />} />
+              <Route path="role-management" element={<RoleManagement />} />
             </>
           )}
 
